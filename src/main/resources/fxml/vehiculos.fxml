@@ -7,76 +7,70 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="rootVehiculos" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.planauto.controller.VehiculosController">
+<StackPane fx:id="rootVehiculos" minWidth="0.0" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.planauto.controller.VehiculosController">
     <children>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="veh-scroll">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="0.0" styleClass="veh-scroll" vbarPolicy="AS_NEEDED">
             <content>
-                <VBox alignment="TOP_CENTER" spacing="18.0">
+                <VBox alignment="TOP_CENTER" minWidth="0.0" spacing="18.0">
                     <padding>
-                        <Insets bottom="32.0" left="20.0" right="20.0" top="12.0" />
+                        <Insets bottom="32.0" left="10.0" right="10.0" top="12.0" />
                     </padding>
                     <children>
-                        <VBox maxWidth="960.0" spacing="18.0">
+                        <VBox fillWidth="true" maxWidth="960.0" minWidth="0.0" spacing="18.0">
                             <children>
                                 <Label fx:id="lblSubtituloVista" styleClass="login-subtitulo" text="Revisa toda la información de tus vehículos en un solo sitio." wrapText="true" />
                                 <VBox fx:id="panelModoUsuario" spacing="16.0">
                                     <children>
                                         <VBox spacing="12.0" styleClass="veh-panel-superior">
                                             <children>
-                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                <FlowPane alignment="CENTER_LEFT" hgap="8.0" vgap="8.0">
                                                     <children>
                                                         <Label styleClass="login-titulo-negro" style="-fx-font-size: 16px;" text="Garaje:" />
-                                                        <ComboBox fx:id="cbGarajes" prefWidth="230.0" styleClass="login-combo" />
+                                                        <ComboBox fx:id="cbGarajes" prefWidth="180.0" styleClass="login-combo" />
                                                         <Button mnemonicParsing="false" onAction="#handleNuevoGaraje" styleClass="veh-btn-pildora-sec" text="+ Nuevo" />
                                                         <Button fx:id="btnRenombrarGaraje" mnemonicParsing="false" onAction="#handleRenombrarGaraje" styleClass="veh-btn-pildora-sec" text="Renombrar" />
                                                         <Button fx:id="btnEliminarGaraje" mnemonicParsing="false" onAction="#handleEliminarGaraje" styleClass="veh-btn-peligro-mini" text="Eliminar garaje" />
                                                     </children>
-                                                </HBox>
-                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                </FlowPane>
+                                                <FlowPane alignment="CENTER_LEFT" hgap="8.0" vgap="8.0">
                                                     <children>
                                                         <Label styleClass="login-subtitulo" style="-fx-font-weight: bold;" text="Miembros:" />
-                                                        <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" prefHeight="38.0" style="-fx-background-color: transparent; -fx-background: transparent;" vbarPolicy="NEVER" HBox.hgrow="ALWAYS">
-                                                            <content>
-                                                                <HBox fx:id="boxMiembrosGaraje" alignment="CENTER_LEFT" spacing="8.0" />
-                                                            </content>
-                                                        </ScrollPane>
+                                                        <HBox fx:id="boxMiembrosGaraje" alignment="CENTER_LEFT" spacing="8.0" />
                                                         <Button fx:id="btnAnadirMiembro" mnemonicParsing="false" onAction="#handleAnadirMiembro" styleClass="veh-btn-pildora-sec" text="+ Añadir persona" />
                                                     </children>
-                                                </HBox>
+                                                </FlowPane>
                                             </children>
                                         </VBox>
                                         <VBox fx:id="boxPropuestasUsuario" managed="false" spacing="10.0" visible="false" />
-                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <FlowPane alignment="CENTER_LEFT" hgap="10.0" vgap="10.0">
                                             <children>
                                                 <Button fx:id="btnTabEnGaraje" mnemonicParsing="false" onAction="#mostrarTabEnGaraje" styleClass="veh-tab-btn-activo" text="En el garaje" />
                                                 <Button fx:id="btnTabEnTaller" mnemonicParsing="false" onAction="#mostrarTabEnTaller" styleClass="veh-tab-btn" text="En el taller" />
-                                                <Region HBox.hgrow="ALWAYS" />
                                                 <Button fx:id="btnAnadirVehiculo" mnemonicParsing="false" onAction="#handleAnadirVehiculo" styleClass="login-btn-principal" style="-fx-padding: 10 20 10 20; -fx-font-size: 13px;" text="+ Añadir nuevo vehículo" />
                                             </children>
-                                        </HBox>
-                                        <FlowPane fx:id="flowVehiculosUsuario" hgap="18.0" vgap="18.0" />
+                                        </FlowPane>
+                                        <FlowPane fx:id="flowVehiculosUsuario" hgap="18.0" maxWidth="1.7976931348623157E308" minWidth="0.0" vgap="18.0" />
                                     </children>
                                 </VBox>
                                 <VBox fx:id="panelModoMecanico" managed="false" spacing="16.0" visible="false">
                                     <children>
-                                        <VBox spacing="10.0" styleClass="veh-panel-superior">
+                                        <VBox minWidth="0.0" spacing="10.0" styleClass="veh-panel-superior">
                                             <children>
-                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                <FlowPane alignment="CENTER_LEFT" hgap="10.0" minWidth="0.0" vgap="6.0">
                                                     <children>
-                                                        <Label fx:id="lblNombreTaller" styleClass="login-titulo-morado" style="-fx-font-size: 20px;" text="Taller" />
-                                                        <Label fx:id="lblUbicacionTaller" styleClass="login-subtitulo" text="Ubicación" />
+                                                        <Label fx:id="lblNombreTaller" styleClass="login-titulo-morado" style="-fx-font-size: 20px;" text="Taller" wrapText="true" />
+                                                        <Label fx:id="lblUbicacionTaller" styleClass="login-subtitulo" text="Ubicación" wrapText="true" />
                                                     </children>
-                                                </HBox>
-                                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                </FlowPane>
+                                                <FlowPane alignment="CENTER_LEFT" hgap="10.0" minWidth="0.0" vgap="8.0">
                                                     <children>
                                                         <Label styleClass="login-subtitulo" style="-fx-font-weight: bold;" text="Mecánicos en el taller:" />
-                                                        <FlowPane fx:id="flowMecanicosTaller" hgap="8.0" vgap="8.0" HBox.hgrow="ALWAYS" />
+                                                        <FlowPane fx:id="flowMecanicosTaller" hgap="8.0" minWidth="0.0" vgap="8.0" />
                                                     </children>
-                                                </HBox>
+                                                </FlowPane>
                                             </children>
                                         </VBox>
                                         <HBox alignment="CENTER_LEFT" spacing="10.0">
@@ -85,7 +79,7 @@
                                                 <Button fx:id="btnTabEnMantenimiento" mnemonicParsing="false" onAction="#mostrarTabEnMantenimiento" styleClass="veh-tab-btn" text="En mantenimiento" />
                                             </children>
                                         </HBox>
-                                        <FlowPane fx:id="flowMantenimientosTaller" hgap="18.0" vgap="18.0" />
+                                        <FlowPane fx:id="flowMantenimientosTaller" hgap="18.0" maxWidth="1.7976931348623157E308" minWidth="0.0" vgap="18.0" />
                                     </children>
                                 </VBox>
                             </children>

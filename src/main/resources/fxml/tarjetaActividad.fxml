@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" minWidth="0.0" prefWidth="285.0" spacing="14.0" styleClass="veh-tarjeta" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
+    <children>
+        <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0" styleClass="agenda-icono-circulo">
+            <children>
+                <Label styleClass="login-titulo-morado" text="📅" />
+            </children>
+        </StackPane>
+        <VBox minWidth="0.0" spacing="4.0" HBox.hgrow="ALWAYS">
+            <children>
+                <Label fx:id="lblEstado" styleClass="login-subtitulo" text="Próximo mantenimiento" />
+                <Label fx:id="lblServicio" styleClass="login-titulo-negro" text="Revisión ITV" wrapText="true" />
+                <Label fx:id="lblVehiculoGaraje" styleClass="login-label" text="1234 ABC · Mi garaje" wrapText="true" />
+                <Label fx:id="lblFecha" styleClass="login-subtitulo" text="27 oct 2026 · 10:00" />
+            </children>
+        </VBox>
+    </children>
+</HBox>

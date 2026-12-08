@@ -11,29 +11,32 @@ import java.io.IOException;
 
 public class SceneManager {
 
+    private static final double ANCHO_BASE = 480;
+    private static final double ALTO_BASE = 760;
+
     private static Stage stage;
 
     public static void init(Stage primaryStage) {
         stage = primaryStage;
         stage.setTitle("PlanAuto");
-        stage.setMinWidth(420);
-        stage.setMinHeight(600);
+        stage.setMinWidth(ANCHO_BASE);
+        stage.setMinHeight(ALTO_BASE);
     }
 
     public static void mostrarLogin() {
-        setScene("/fxml/login.fxml", 480, 760, false);
+        setScene("/fxml/login.fxml", ANCHO_BASE, ALTO_BASE, false);
     }
 
     public static void mostrarRegistro() {
-        setScene("/fxml/registro.fxml", 480, 760, false);
+        setScene("/fxml/registro.fxml", ANCHO_BASE, ALTO_BASE, false);
     }
 
     public static void mostrarRecuperarContrasenia() {
-        setScene("/fxml/recuperarContrasenia.fxml", 480, 760, false);
+        setScene("/fxml/recuperarContrasenia.fxml", ANCHO_BASE, ALTO_BASE, false);
     }
 
     public static void mostrarMainLayout() {
-        setScene("/fxml/mainLayout.fxml", 1150, 740, true);
+        setScene("/fxml/mainLayout.fxml", ANCHO_BASE, ALTO_BASE, true);
     }
 
     public static Parent cargarVista(String fxmlPath) {
@@ -58,8 +61,8 @@ public class SceneManager {
             stage.getScene().setRoot(raizConFondo);
         }
 
-        stage.setMinWidth(420);
-        stage.setMinHeight(600);
+        stage.setMinWidth(ANCHO_BASE);
+        stage.setMinHeight(ALTO_BASE);
         stage.setResizable(redimensionable);
 
         if (primeraCarga || cambioDeModo) {

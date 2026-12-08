@@ -225,20 +225,25 @@ public class RegistroController {
     }
 
     private void crearGarajeInicialParaUsuario(String correoUsuario) throws SQLException {
-        Usuario creado = usuarioDAO.listarTodos().stream()
-                .filter(u -> u.getCorreoElectronico().equalsIgnoreCase(correoUsuario))
-                .findFirst()
-                .orElse(null);
-
+        Usuario creado = null;
+        for (Usuario u : usuarioDAO.listarTodos()) {
+            if (u.getCorreoElectronico().equalsIgnoreCase(correoUsuario)) {
+                creado = u;
+                break;
+            }
+        }
         if (creado == null) return;
 
         Garaje miGaraje = new Garaje();
         miGaraje.setNombre("Mi garaje");
         garajeDAO.insertar(miGaraje);
 
-        Garaje garajeRecienCreado = garajeDAO.listarTodos().stream()
-                .max(Comparator.comparingInt(Garaje::getIdGaraje))
-                .orElse(null);
+        Garaje garajeRecienCreado = null;
+        for (Garaje g : garajeDAO.listarTodos()) {
+            if (garajeRecienCreado == null || g.getIdGaraje() > garajeRecienCreado.getIdGaraje()) {
+                garajeRecienCreado = g;
+            }
+        }
 
         if (garajeRecienCreado != null) {
             rolDAO.insertar(new Rol(creado.getIdUsuario(), garajeRecienCreado.getIdGaraje(), "Admin"));
