@@ -2,16 +2,26 @@ package com.planauto.dao;
 
 import com.planauto.conection.MySQLConnection;
 import com.planauto.model.Taller;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TallerDAO {
+    private static final String SQL_INSERT = "INSERT INTO Taller (Nombre, Ubicacion) VALUES (?, ?)";
+    private static final String SQL_GET_ALL = "SELECT * FROM Taller";
+    private static final String SQL_GET_BY_ID = "SELECT * FROM Taller WHERE ID_taller = ?";
+    private static final String SQL_UPDATE = "UPDATE Taller SET Nombre = ?, Ubicacion = ? WHERE ID_taller = ?";
+    private static final String SQL_DELETE = "DELETE FROM Taller WHERE ID_taller = ?";
 
     public void insertar(Taller taller) throws SQLException {
-        String sql = "INSERT INTO Taller (Nombre, Ubicacion) VALUES (?, ?)";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT)) {
             ps.setString(1, taller.getNombre());
             ps.setString(2, taller.getUbicacion());
             ps.executeUpdate();
@@ -20,9 +30,11 @@ public class TallerDAO {
 
     public List<Taller> listarTodos() throws SQLException {
         List<Taller> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Taller";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Taller taller = new Taller();
@@ -36,9 +48,11 @@ public class TallerDAO {
     }
 
     public Taller obtenerPorId(int id) throws SQLException {
-        String sql = "SELECT * FROM Taller WHERE ID_taller = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return null;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -54,9 +68,11 @@ public class TallerDAO {
     }
 
     public void actualizar(Taller taller) throws SQLException {
-        String sql = "UPDATE Taller SET Nombre = ?, Ubicacion = ? WHERE ID_taller = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
             ps.setString(1, taller.getNombre());
             ps.setString(2, taller.getUbicacion());
             ps.setInt(3, taller.getIdTaller());
@@ -65,9 +81,11 @@ public class TallerDAO {
     }
 
     public void eliminar(int id) throws SQLException {
-        String sql = "DELETE FROM Taller WHERE ID_taller = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }

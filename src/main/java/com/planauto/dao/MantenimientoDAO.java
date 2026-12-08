@@ -2,16 +2,27 @@ package com.planauto.dao;
 
 import com.planauto.conection.MySQLConnection;
 import com.planauto.model.Mantenimiento;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MantenimientoDAO {
+    private static final String SQL_INSERT = "INSERT INTO Mantenimiento (FK_taller, FK_vehiculo, Fecha, Tipo, Coste) VALUES (?, ?, ?, ?, ?)";
+    private static final String SQL_GET_ALL = "SELECT * FROM Mantenimiento";
+    private static final String SQL_GET_BY_ID = "SELECT * FROM Mantenimiento WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
+    private static final String SQL_UPDATE = "UPDATE Mantenimiento SET Tipo = ?, Coste = ? WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
+    private static final String SQL_DELETE = "DELETE FROM Mantenimiento WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
 
     public void insertar(Mantenimiento mantenimiento) throws SQLException {
-        String sql = "INSERT INTO Mantenimiento (FK_taller, FK_vehiculo, Fecha, Tipo, Coste) VALUES (?, ?, ?, ?, ?)";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT)) {
             ps.setInt(1, mantenimiento.getFkTaller());
             ps.setString(2, mantenimiento.getFkVehiculo());
             ps.setTimestamp(3, mantenimiento.getFecha());
@@ -23,9 +34,11 @@ public class MantenimientoDAO {
 
     public List<Mantenimiento> listarTodos() throws SQLException {
         List<Mantenimiento> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Mantenimiento";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Mantenimiento mantenimiento = new Mantenimiento();
@@ -41,9 +54,11 @@ public class MantenimientoDAO {
     }
 
     public Mantenimiento obtenerPorId(int fkTaller, String fkVehiculo, Timestamp fecha) throws SQLException {
-        String sql = "SELECT * FROM Mantenimiento WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return null;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
             ps.setInt(1, fkTaller);
             ps.setString(2, fkVehiculo);
             ps.setTimestamp(3, fecha);
@@ -63,9 +78,11 @@ public class MantenimientoDAO {
     }
 
     public void actualizar(Mantenimiento mantenimiento) throws SQLException {
-        String sql = "UPDATE Mantenimiento SET Tipo = ?, Coste = ? WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
             ps.setString(1, mantenimiento.getTipo());
             ps.setDouble(2, mantenimiento.getCoste());
             ps.setInt(3, mantenimiento.getFkTaller());
@@ -76,9 +93,11 @@ public class MantenimientoDAO {
     }
 
     public void eliminar(int fkTaller, String fkVehiculo, Timestamp fecha) throws SQLException {
-        String sql = "DELETE FROM Mantenimiento WHERE FK_taller = ? AND FK_vehiculo = ? AND Fecha = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
             ps.setInt(1, fkTaller);
             ps.setString(2, fkVehiculo);
             ps.setTimestamp(3, fecha);

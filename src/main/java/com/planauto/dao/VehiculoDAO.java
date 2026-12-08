@@ -2,16 +2,26 @@ package com.planauto.dao;
 
 import com.planauto.conection.MySQLConnection;
 import com.planauto.model.Vehiculo;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class VehiculoDAO {
+    private static final String SQL_INSERT = "INSERT INTO Vehiculos (Matricula, Marca, Modelo, Tipo, Anio, FK_Garaje) VALUES (?, ?, ?, ?, ?, ?)";
+    private static final String SQL_GET_ALL = "SELECT * FROM Vehiculos";
+    private static final String SQL_GET_BY_ID = "SELECT * FROM Vehiculos WHERE Matricula = ?";
+    private static final String SQL_UPDATE = "UPDATE Vehiculos SET Marca = ?, Modelo = ?, Tipo = ?, Anio = ?, FK_Garaje = ? WHERE Matricula = ?";
+    private static final String SQL_DELETE = "DELETE FROM Vehiculos WHERE Matricula = ?";
 
     public void insertar(Vehiculo vehiculo) throws SQLException {
-        String sql = "INSERT INTO Vehiculos (Matricula, Marca, Modelo, Tipo, Anio, FK_Garaje) VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT)) {
             ps.setString(1, vehiculo.getMatricula());
             ps.setString(2, vehiculo.getMarca());
             ps.setString(3, vehiculo.getModelo());
@@ -24,9 +34,11 @@ public class VehiculoDAO {
 
     public List<Vehiculo> listarTodos() throws SQLException {
         List<Vehiculo> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Vehiculos";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Vehiculo vehiculo = new Vehiculo();
@@ -43,9 +55,11 @@ public class VehiculoDAO {
     }
 
     public Vehiculo obtenerPorId(String matricula) throws SQLException {
-        String sql = "SELECT * FROM Vehiculos WHERE Matricula = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return null;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
             ps.setString(1, matricula);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -64,9 +78,11 @@ public class VehiculoDAO {
     }
 
     public void actualizar(Vehiculo vehiculo) throws SQLException {
-        String sql = "UPDATE Vehiculos SET Marca = ?, Modelo = ?, Tipo = ?, Anio = ?, FK_Garaje = ? WHERE Matricula = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
             ps.setString(1, vehiculo.getMarca());
             ps.setString(2, vehiculo.getModelo());
             ps.setString(3, vehiculo.getTipo());
@@ -78,9 +94,11 @@ public class VehiculoDAO {
     }
 
     public void eliminar(String matricula) throws SQLException {
-        String sql = "DELETE FROM Vehiculos WHERE Matricula = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
             ps.setString(1, matricula);
             ps.executeUpdate();
         }

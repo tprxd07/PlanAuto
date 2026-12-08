@@ -2,16 +2,26 @@ package com.planauto.dao;
 
 import com.planauto.conection.MySQLConnection;
 import com.planauto.model.Garaje;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GarajeDAO {
+    private static final String SQL_INSERT = "INSERT INTO Garaje (Nombre) VALUES (?)";
+    private static final String SQL_GET_ALL = "SELECT * FROM Garaje";
+    private static final String SQL_GET_BY_ID = "SELECT * FROM Garaje WHERE ID_garaje = ?";
+    private static final String SQL_UPDATE = "UPDATE Garaje SET Nombre = ? WHERE ID_garaje = ?";
+    private static final String SQL_DELETE = "DELETE FROM Garaje WHERE ID_garaje = ?";
 
     public void insertar(Garaje garaje) throws SQLException {
-        String sql = "INSERT INTO Garaje (Nombre) VALUES (?)";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_INSERT)) {
             ps.setString(1, garaje.getNombre());
             ps.executeUpdate();
         }
@@ -19,9 +29,11 @@ public class GarajeDAO {
 
     public List<Garaje> listarTodos() throws SQLException {
         List<Garaje> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Garaje";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_ALL);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 Garaje garaje = new Garaje();
@@ -34,9 +46,11 @@ public class GarajeDAO {
     }
 
     public Garaje obtenerPorId(int id) throws SQLException {
-        String sql = "SELECT * FROM Garaje WHERE ID_garaje = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return null;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_ID)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -51,9 +65,11 @@ public class GarajeDAO {
     }
 
     public void actualizar(Garaje garaje) throws SQLException {
-        String sql = "UPDATE Garaje SET Nombre = ? WHERE ID_garaje = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_UPDATE)) {
             ps.setString(1, garaje.getNombre());
             ps.setInt(2, garaje.getIdGaraje());
             ps.executeUpdate();
@@ -61,9 +77,11 @@ public class GarajeDAO {
     }
 
     public void eliminar(int id) throws SQLException {
-        String sql = "DELETE FROM Garaje WHERE ID_garaje = ?";
-        try (Connection conn = MySQLConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
