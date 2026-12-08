@@ -1,9 +1,13 @@
 package com.planauto.controller;
 
+import com.planauto.dao.GarajeDAO;
 import com.planauto.dao.MecanicoDAO;
+import com.planauto.dao.RolDAO;
 import com.planauto.dao.TallerDAO;
 import com.planauto.dao.UsuarioDAO;
+import com.planauto.model.Garaje;
 import com.planauto.model.Mecanico;
+import com.planauto.model.Rol;
 import com.planauto.model.Taller;
 import com.planauto.model.Usuario;
 import com.planauto.utils.FondoOndasMoradas;
@@ -30,6 +34,7 @@ import javafx.util.StringConverter;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Comparator;
 import java.util.List;
 
 public class RegistroController {
@@ -53,6 +58,8 @@ public class RegistroController {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
     private final MecanicoDAO mecanicoDAO = new MecanicoDAO();
     private final TallerDAO tallerDAO = new TallerDAO();
+    private final GarajeDAO garajeDAO = new GarajeDAO();
+    private final RolDAO rolDAO = new RolDAO();
 
     private Taller opcionNuevoTaller;
     private boolean pass1Visible = false;
@@ -195,6 +202,8 @@ public class RegistroController {
                 nuevo.setCorreoElectronico(correo);
                 nuevo.setContrasena(pass);
                 usuarioDAO.insertar(nuevo);
+
+                crearGarajeInicialParaUsuario(correo);
             } else {
                 Taller tallerSel = cbTaller.getValue();
                 if (tallerSel == null || tallerSel.getIdTaller() == ID_OPCION_NUEVO_TALLER) {
@@ -212,6 +221,27 @@ public class RegistroController {
         } catch (SQLException e) {
             lblMensaje.setText("Error al registrar (¿correo ya existente?).");
             e.printStackTrace();
+        }
+    }
+
+    private void crearGarajeInicialParaUsuario(String correoUsuario) throws SQLException {
+        Usuario creado = usuarioDAO.listarTodos().stream()
+                .filter(u -> u.getCorreoElectronico().equalsIgnoreCase(correoUsuario))
+                .findFirst()
+                .orElse(null);
+
+        if (creado == null) return;
+
+        Garaje miGaraje = new Garaje();
+        miGaraje.setNombre("Mi garaje");
+        garajeDAO.insertar(miGaraje);
+
+        Garaje garajeRecienCreado = garajeDAO.listarTodos().stream()
+                .max(Comparator.comparingInt(Garaje::getIdGaraje))
+                .orElse(null);
+
+        if (garajeRecienCreado != null) {
+            rolDAO.insertar(new Rol(creado.getIdUsuario(), garajeRecienCreado.getIdGaraje(), "Admin"));
         }
     }
 

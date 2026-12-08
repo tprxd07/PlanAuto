@@ -8,6 +8,8 @@ public class Mantenimiento {
     private Timestamp fecha;
     private String tipo;
     private double coste;
+    private String estado = "FINALIZADO";
+    private Integer fkUsuarioSolicitante;
 
     // ===== CONSTRUCTORES ===== \\
     public Mantenimiento() {}
@@ -31,6 +33,10 @@ public class Mantenimiento {
     public void setTipo(String tipo) { this.tipo = tipo; }
     public double getCoste() { return coste; }
     public void setCoste(double coste) { this.coste = coste; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+    public Integer getFkUsuarioSolicitante() { return fkUsuarioSolicitante; }
+    public void setFkUsuarioSolicitante(Integer fkUsuarioSolicitante) { this.fkUsuarioSolicitante = fkUsuarioSolicitante; }
 
     // ===== TO STRING ===== \\
     @Override

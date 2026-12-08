@@ -10,11 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VehiculoDAO {
-    private static final String SQL_INSERT = "INSERT INTO Vehiculos (Matricula, Marca, Modelo, Tipo, Anio, FK_Garaje) VALUES (?, ?, ?, ?, ?, ?)";
+    private static final String SQL_INSERT = "INSERT INTO Vehiculos (Matricula, Marca, Modelo, Tipo, Anio, Estado, FK_Garaje) VALUES (?, ?, ?, ?, ?, ?, ?)";
     private static final String SQL_GET_ALL = "SELECT * FROM Vehiculos";
     private static final String SQL_GET_BY_ID = "SELECT * FROM Vehiculos WHERE Matricula = ?";
-    private static final String SQL_UPDATE = "UPDATE Vehiculos SET Marca = ?, Modelo = ?, Tipo = ?, Anio = ?, FK_Garaje = ? WHERE Matricula = ?";
+    private static final String SQL_UPDATE = "UPDATE Vehiculos SET Marca = ?, Modelo = ?, Tipo = ?, Anio = ?, Estado = ?, FK_Garaje = ? WHERE Matricula = ?";
     private static final String SQL_DELETE = "DELETE FROM Vehiculos WHERE Matricula = ?";
+
 
     public void insertar(Vehiculo vehiculo) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
@@ -27,7 +28,8 @@ public class VehiculoDAO {
             ps.setString(3, vehiculo.getModelo());
             ps.setString(4, vehiculo.getTipo());
             ps.setInt(5, vehiculo.getAnio());
-            ps.setInt(6, vehiculo.getFkGaraje());
+            ps.setString(6, vehiculo.getEstado() != null ? vehiculo.getEstado() : "EN_GARAJE");
+            ps.setInt(7, vehiculo.getFkGaraje());
             ps.executeUpdate();
         }
     }
@@ -48,6 +50,7 @@ public class VehiculoDAO {
                 vehiculo.setTipo(rs.getString("Tipo"));
                 vehiculo.setAnio(rs.getInt("Anio"));
                 vehiculo.setFkGaraje(rs.getInt("FK_Garaje"));
+                vehiculo.setEstado(rs.getString("Estado"));
                 lista.add(vehiculo);
             }
         }
@@ -70,6 +73,7 @@ public class VehiculoDAO {
                     vehiculo.setTipo(rs.getString("Tipo"));
                     vehiculo.setAnio(rs.getInt("Anio"));
                     vehiculo.setFkGaraje(rs.getInt("FK_Garaje"));
+                    vehiculo.setEstado(rs.getString("Estado"));
                     return vehiculo;
                 }
             }
@@ -87,8 +91,9 @@ public class VehiculoDAO {
             ps.setString(2, vehiculo.getModelo());
             ps.setString(3, vehiculo.getTipo());
             ps.setInt(4, vehiculo.getAnio());
-            ps.setInt(5, vehiculo.getFkGaraje());
-            ps.setString(6, vehiculo.getMatricula());
+            ps.setString(5, vehiculo.getEstado() != null ? vehiculo.getEstado() : "EN_GARAJE");
+            ps.setInt(6, vehiculo.getFkGaraje());
+            ps.setString(7, vehiculo.getMatricula());
             ps.executeUpdate();
         }
     }
@@ -100,6 +105,18 @@ public class VehiculoDAO {
         }
         try (PreparedStatement ps = conn.prepareStatement(SQL_DELETE)) {
             ps.setString(1, matricula);
+            ps.executeUpdate();
+        }
+    }
+
+    public void actualizarEstado(String matricula, String nuevoEstado) throws SQLException {
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return;
+        }
+        try (PreparedStatement ps = conn.prepareStatement("UPDATE Vehiculos SET Estado = ? WHERE Matricula = ?")) {
+            ps.setString(1, nuevoEstado);
+            ps.setString(2, matricula);
             ps.executeUpdate();
         }
     }

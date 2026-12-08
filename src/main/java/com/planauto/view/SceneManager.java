@@ -50,6 +50,8 @@ public class SceneManager {
         StackPane raizConFondo = new StackPane(new FondoOndasMoradas(), vista);
 
         boolean primeraCarga = (stage.getScene() == null);
+        boolean cambioDeModo = (!primeraCarga && stage.isResizable() != redimensionable);
+
         if (primeraCarga) {
             stage.setScene(new Scene(raizConFondo, width, height));
         } else {
@@ -60,7 +62,7 @@ public class SceneManager {
         stage.setMinHeight(600);
         stage.setResizable(redimensionable);
 
-        if (primeraCarga || redimensionable) {
+        if (primeraCarga || cambioDeModo) {
             stage.setWidth(width);
             stage.setHeight(height);
             stage.centerOnScreen();

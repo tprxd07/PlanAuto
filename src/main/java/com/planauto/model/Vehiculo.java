@@ -7,6 +7,7 @@ public class Vehiculo {
     private String tipo;
     private int anio;
     private int fkGaraje;
+    private String estado = "EN_GARAJE";
 
 
     // ===== CONSTRUCTORES ===== \\
@@ -35,6 +36,8 @@ public class Vehiculo {
     public void setAnio(int anio) { this.anio = anio; }
     public int getFkGaraje() { return fkGaraje; }
     public void setFkGaraje(int fkGaraje) { this.fkGaraje = fkGaraje; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 
 
     // ===== TO STRING ===== \\

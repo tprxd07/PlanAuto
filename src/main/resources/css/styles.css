@@ -264,7 +264,115 @@
     -fx-padding: 12 20 12 20;
     -fx-cursor: hand;
 }
+/* ===== MÓDULO VEHÍCULOS Y TALLER ===== */
+.veh-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.veh-scroll > .viewport {
+    -fx-background-color: transparent;
+}
 
+.veh-panel-superior {
+    -fx-background-color: rgba(255, 255, 255, 0.90);
+    -fx-background-radius: 24;
+    -fx-border-color: #e4def7;
+    -fx-border-radius: 24;
+    -fx-border-width: 1.2;
+    -fx-padding: 18;
+}
+
+.veh-tab-btn {
+    -fx-background-color: #eceaf8;
+    -fx-text-fill: #5b1ee6;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 999;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+.veh-tab-btn-activo {
+    -fx-background-color: #5b1ee6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 999;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.veh-chip-miembro {
+    -fx-background-color: #ece6fc;
+    -fx-text-fill: #5b1ee6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999;
+    -fx-padding: 5 12 5 12;
+    -fx-border-color: #c8b8f5;
+    -fx-border-radius: 999;
+}
+
+.veh-tarjeta {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-background-radius: 24;
+    -fx-border-color: #e4def7;
+    -fx-border-radius: 24;
+    -fx-border-width: 1.2;
+    -fx-padding: 16;
+}
+
+.veh-barra-acciones {
+    -fx-background-color: #cfc6f7;
+    -fx-background-radius: 18;
+    -fx-padding: 8 10 8 10;
+}
+
+.veh-btn-mini {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3d149e;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 12;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+.veh-btn-mini:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+}
+
+.veh-btn-pildora-sec {
+    -fx-background-color: #eceaf8;
+    -fx-text-fill: #5b1ee6;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 999;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.veh-btn-pildora-sec:hover {
+    -fx-background-color: #dfd8f7;
+}
+
+.veh-btn-peligro-mini {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 999;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.veh-btn-peligro-mini:hover {
+    -fx-background-color: #fecaca;
+}
+
+.veh-banner-aviso {
+    -fx-background-color: #fef3c7;
+    -fx-border-color: #f59e0b;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 12 16 12 16;
+}
 .onda-sup-a-0 { -fx-fill: -lilaClaro; }
 .onda-sup-a-1 { -fx-fill: -lilaClaro; }
 .onda-sup-a-2 { -fx-fill: -moradoMedio; }
