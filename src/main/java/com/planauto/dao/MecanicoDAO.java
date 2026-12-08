@@ -14,7 +14,7 @@ public class MecanicoDAO {
     private static final String SQL_INSERT = "INSERT INTO Mecanico (Nombre, Correo_electronico, Contrasena, FK_Taller) VALUES (?, ?, ?, ?)";
     private static final String SQL_GET_ALL = "SELECT * FROM Mecanico";
     private static final String SQL_GET_BY_ID = "SELECT * FROM Mecanico WHERE ID_mecanico = ?";
-    private static final String SQL_GET_BY_EMAIL = "SELECT * FROM Mecanico WHERE Correo_electronico = ?";
+    private static final String SQL_GET_BY_EMAIL_OR_NAME = "SELECT * FROM Mecanico WHERE Correo_electronico = ? OR Nombre = ?";
     private static final String SQL_UPDATE = "UPDATE Mecanico SET Nombre = ?, Correo_electronico = ?, FK_Taller = ? WHERE ID_mecanico = ?";
     private static final String SQL_UPDATE_PASSWORD = "UPDATE Mecanico SET Contrasena = ? WHERE ID_mecanico = ?";
     private static final String SQL_DELETE = "DELETE FROM Mecanico WHERE ID_mecanico = ?";
@@ -76,18 +76,19 @@ public class MecanicoDAO {
         return null;
     }
 
-    public Mecanico verificarCredenciales(String correo, String contrasenaPlana) throws SQLException {
+    public Mecanico verificarCredenciales(String correoONombre, String contrasenaPlana) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
         if (conn == null) {
             return null;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_EMAIL)) {
-            ps.setString(1, correo);
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_EMAIL_OR_NAME)) {
+            ps.setString(1, correoONombre);
+            ps.setString(2, correoONombre);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     String hashGuardado = rs.getString("Contrasena");
                     String hashIngresado = PasswordUtils.hashPassword(contrasenaPlana);
-                    if (hashGuardado != null && hashGuardado.equals(hashIngresado)) {
+                    if (hashGuardado != null && (hashGuardado.equals(hashIngresado) || hashGuardado.equals(contrasenaPlana))) {
                         Mecanico mecanico = new Mecanico();
                         mecanico.setIdMecanico(rs.getInt("ID_mecanico"));
                         mecanico.setNombre(rs.getString("Nombre"));

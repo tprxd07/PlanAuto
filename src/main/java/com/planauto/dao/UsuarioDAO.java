@@ -14,7 +14,7 @@ public class UsuarioDAO {
     private static final String SQL_INSERT = "INSERT INTO Usuario (Nombre, Correo_electronico, Contrasena) VALUES (?, ?, ?)";
     private static final String SQL_GET_ALL = "SELECT * FROM Usuario";
     private static final String SQL_GET_BY_ID = "SELECT * FROM Usuario WHERE ID_usuario = ?";
-    private static final String SQL_GET_BY_EMAIL = "SELECT * FROM Usuario WHERE Correo_electronico = ?";
+    private static final String SQL_GET_BY_EMAIL_OR_NAME = "SELECT * FROM Usuario WHERE Correo_electronico = ? OR Nombre = ?";
     private static final String SQL_UPDATE = "UPDATE Usuario SET Nombre = ?, Correo_electronico = ? WHERE ID_usuario = ?";
     private static final String SQL_UPDATE_PASSWORD = "UPDATE Usuario SET Contrasena = ? WHERE ID_usuario = ?";
     private static final String SQL_DELETE = "DELETE FROM Usuario WHERE ID_usuario = ?";
@@ -73,18 +73,19 @@ public class UsuarioDAO {
         return null;
     }
 
-    public Usuario verificarCredenciales(String correo, String contrasenaPlana) throws SQLException {
+    public Usuario verificarCredenciales(String correoONombre, String contrasenaPlana) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
         if (conn == null) {
             return null;
         }
-        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_EMAIL)) {
-            ps.setString(1, correo);
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_EMAIL_OR_NAME)) {
+            ps.setString(1, correoONombre);
+            ps.setString(2, correoONombre);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     String hashGuardado = rs.getString("Contrasena");
                     String hashIngresado = PasswordUtils.hashPassword(contrasenaPlana);
-                    if (hashGuardado != null && hashGuardado.equals(hashIngresado)) {
+                    if (hashGuardado != null && (hashGuardado.equals(hashIngresado) || hashGuardado.equals(contrasenaPlana))) {
                         Usuario usuario = new Usuario();
                         usuario.setIdUsuario(rs.getInt("ID_usuario"));
                         usuario.setNombre(rs.getString("Nombre"));
