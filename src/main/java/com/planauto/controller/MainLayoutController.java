@@ -65,9 +65,10 @@ public class MainLayoutController {
         if (btnPerfil == null) return;
 
         int tamBoton = 44;
-        int tamIcono = 26;
+        int tamIcono = 24;
 
         btnPerfil.setText("");
+        btnPerfil.setPadding(javafx.geometry.Insets.EMPTY);
         btnPerfil.setMinSize(tamBoton, tamBoton);
         btnPerfil.setPrefSize(tamBoton, tamBoton);
         btnPerfil.setMaxSize(tamBoton, tamBoton);
@@ -87,11 +88,11 @@ public class MainLayoutController {
             iv.setImage(new Image(url.toExternalForm()));
         }
 
+        iv.setClip(null);
         iv.setFitWidth(tamIcono);
         iv.setFitHeight(tamIcono);
         iv.setPreserveRatio(true);
         iv.setSmooth(true);
-        iv.setClip(new Circle(tamIcono / 2.0, tamIcono / 2.0, tamIcono / 2.0));
 
         btnPerfil.setGraphic(iv);
         avatarView = iv;
@@ -165,9 +166,9 @@ public class MainLayoutController {
         }
     }
 
-    @FXML private void irInicio() { mostrarSeccion("Inicio", "/fxml/inicioView.fxml", btnInicio); }
-    @FXML private void irAgenda() { mostrarSeccion("Agenda", "/fxml/agendaView.fxml", btnAgenda); }
-    @FXML private void irVehiculos() { mostrarSeccion("Vehículos", "/fxml/vehiculosView.fxml", btnVehiculos); }
-    @FXML private void irAjustes() { mostrarSeccion("Ajustes", "/fxml/ajustesView.fxml", btnAjustes); }
-    @FXML private void abrirPerfil() { mostrarSeccion("Perfil", "/fxml/perfilView.fxml", null); }
+    @FXML private void irInicio() { mostrarSeccion("Inicio", "/fxml/inicio.fxml", btnInicio); }
+    @FXML private void irAgenda() { mostrarSeccion("Agenda", "/fxml/agenda.fxml", btnAgenda); }
+    @FXML private void irVehiculos() { mostrarSeccion("Vehículos", "/fxml/vehiculos.fxml", btnVehiculos); }
+    @FXML private void irAjustes() { mostrarSeccion("Ajustes", "/fxml/ajustes.fxml", btnAjustes); }
+    @FXML private void abrirPerfil() { mostrarSeccion("Perfil", "/fxml/perfil.fxml", null); }
 }

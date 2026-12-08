@@ -70,6 +70,200 @@
     -fx-font-size: 20px;
     -fx-text-fill: #6b6485;
 }
+.login-contenedor {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.login-pregunta-cuenta {
+    -fx-text-fill: #5b1ee6;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.login-btn-registrate {
+    -fx-background-color: #5b1ee6;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 22;
+    -fx-padding: 8 22 8 22;
+    -fx-cursor: hand;
+}
+
+.login-btn-registrate:hover {
+    -fx-background-color: #4a15c4;
+}
+
+.login-titulo-negro {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0d0b14;
+}
+
+.login-titulo-morado {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5b1ee6;
+}
+
+.login-subtitulo {
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #4f4b5c;
+    -fx-line-spacing: 2px;
+}
+
+.login-selector-box {
+    -fx-background-color: #eceaf8;
+    -fx-background-radius: 22;
+    -fx-padding: 5 16 5 16;
+}
+
+.login-radio {
+    -fx-text-fill: #373344;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.login-campo-pildora {
+    -fx-background-color: #eceaf8;
+    -fx-background-radius: 26;
+    -fx-padding: 4 18 4 20;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+}
+
+.login-icono-svg {
+    -fx-fill: transparent;
+    -fx-stroke: #2e2a3b;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.login-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #1e1b2e;
+    -fx-prompt-text-fill: #646073;
+    -fx-font-size: 14.5px;
+    -fx-padding: 6 6 6 6;
+}
+
+.login-btn-ojo {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+}
+
+.login-enlace {
+    -fx-text-fill: #5b1ee6;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.login-enlace:hover {
+    -fx-underline: true;
+}
+
+.login-btn-principal {
+    -fx-background-color: #5b1ee6;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 28;
+    -fx-min-height: 54;
+    -fx-pref-height: 54;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(91, 30, 230, 0.30), 16, 0.2, 0, 6);
+}
+
+.login-btn-principal:hover {
+    -fx-background-color: #4a15c4;
+}
+
+.login-flecha-svg {
+    -fx-fill: transparent;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 2.3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.login-error {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+.login-combo {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+}
+.login-exito {
+    -fx-text-fill: #16a34a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.perfil-tarjeta {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+    -fx-background-radius: 28;
+    -fx-border-color: #e4def7;
+    -fx-border-radius: 28;
+    -fx-border-width: 1.2;
+}
+
+.perfil-badge-rol {
+    -fx-background-color: #eceaf8;
+    -fx-text-fill: #5b1ee6;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 999;
+    -fx-padding: 5 14 5 14;
+}
+
+.perfil-btn-accion {
+    -fx-background-color: #eceaf8;
+    -fx-text-fill: #241b35;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 999;
+    -fx-padding: 13 22 13 22;
+    -fx-cursor: hand;
+}
+
+.perfil-btn-accion:hover {
+    -fx-background-color: #dfd8f7;
+}
+
+.perfil-btn-cerrar {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-background-radius: 999;
+    -fx-padding: 14 24 14 24;
+    -fx-cursor: hand;
+}
+
+.perfil-btn-cerrar:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.perfil-btn-cancelar {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 999;
+    -fx-padding: 12 20 12 20;
+    -fx-cursor: hand;
+}
 
 .onda-sup-a-0 { -fx-fill: -lilaClaro; }
 .onda-sup-a-1 { -fx-fill: -lilaClaro; }

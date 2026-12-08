@@ -13,8 +13,6 @@ public class MainApp extends Application {
     public void start(Stage stage) {
         fondoGlobal = new FondoOndasMoradas();
         SceneManager.init(stage);
-        stage.setMinWidth(420);
-        stage.setMinHeight(720);
         SceneManager.mostrarLogin();
     }
 

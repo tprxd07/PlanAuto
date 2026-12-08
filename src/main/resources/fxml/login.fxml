@@ -1,11 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="15" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.planauto.controller.LoginController">
-    <Label text="Login"/>
-    <Button text="Entrar" onAction="#onIniciarSesion"/>
-</VBox>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane fx:id="rootAuth" alignment="TOP_CENTER" styleClass="login-contenedor" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.planauto.controller.LoginController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxWidth="480.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="34.0" left="28.0" right="28.0" top="26.0" />
+         </padding>
+         <children>
+            <VBox spacing="6.0">
+               <children>
+                  <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                     <children>
+                        <Label styleClass="login-pregunta-cuenta" text="¿No tienes cuenta?" />
+                        <Button mnemonicParsing="false" onAction="#irACrearCuenta" styleClass="login-btn-registrate" text="Regístrate" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="68.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../imagenes/PlanAutoLogo.png" />
+                                 </image>
+                              </ImageView>
+                              <VBox spacing="-4.0">
+                                 <children>
+                                    <Label styleClass="login-titulo-negro" text="Mantenimiento" />
+                                    <Label styleClass="login-titulo-morado" text="en tus manos" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets top="4.0" />
+                                 </VBox.margin>
+                              </VBox>
+                              <Label styleClass="login-subtitulo" text="Registra, controla y no olvides el mantenimiento de tu coche." wrapText="true">
+                                 <VBox.margin>
+                                    <Insets top="2.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <ImageView fitHeight="170.0" fitWidth="190.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../imagenes/cochePortada.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets right="-28.0" />
+                           </HBox.margin>
+                        </ImageView>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS" />
+            <VBox spacing="14.0">
+               <children>
+                  <HBox alignment="CENTER" spacing="24.0" styleClass="login-selector-box">
+                     <children>
+                        <RadioButton fx:id="rbUsuario" mnemonicParsing="false" selected="true" styleClass="login-radio" text="Usuario">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="tgTipoCuenta" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbMecanico" mnemonicParsing="false" styleClass="login-radio" text="Mecánico" toggleGroup="$tgTipoCuenta" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="login-campo-pildora">
+                     <children>
+                        <SVGPath content="M12 12c2.7 0 4.5-1.8 4.5-4.5S14.7 3 12 3 7.5 4.8 7.5 7.5 9.3 12 12 12zm0 2.5c-4.2 0-7.5 2.1-7.5 4.5v1h15v-1c0-2.4-3.3-4.5-7.5-4.5z" styleClass="login-icono-svg" />
+                        <TextField fx:id="txtCorreo" promptText="Usuario o correo electrónico" styleClass="login-input" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="login-campo-pildora">
+                     <children>
+                        <SVGPath content="M7 11V7a5 5 0 0 1 10 0v4M5 11h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm7 4v3" styleClass="login-icono-svg" />
+                        <PasswordField fx:id="txtContrasena" promptText="Contraseña" styleClass="login-input" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtContrasenaVisible" managed="false" promptText="Contraseña" styleClass="login-input" visible="false" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnTogglePass" mnemonicParsing="false" onAction="#toggleMostrarContrasena" styleClass="login-btn-ojo">
+                           <graphic>
+                              <SVGPath content="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" styleClass="login-icono-svg" />
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT">
+                     <children>
+                        <Hyperlink onAction="#irARecuperar" styleClass="login-enlace" text="¿Olvidaste tu contraseña?" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="-4.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Label fx:id="lblMensaje" styleClass="login-error" wrapText="true" />
+               </children>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS" />
+            <Button fx:id="btnLogin" graphicTextGap="14.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" styleClass="login-btn-principal" text="Iniciar sesión">
+               <graphic>
+                  <SVGPath content="M4 12h14m-6-6 6 6-6 6" styleClass="login-flecha-svg" />
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
