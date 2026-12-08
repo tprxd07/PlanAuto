@@ -111,16 +111,10 @@ public class VehiculosController {
 
         recargandoCombo = true;
         try {
-            List<Rol> roles = obtenerRolesUsuario(u.getIdUsuario());
-            if (roles.isEmpty()) {
+            List<Garaje> garajes = garajeDAO.listarPorUsuario(u.getIdUsuario());
+            if (garajes.isEmpty()) {
                 crearGarajeConAdmin("Mi garaje", u.getIdUsuario());
-                roles = obtenerRolesUsuario(u.getIdUsuario());
-            }
-
-            List<Garaje> garajes = new ArrayList<>();
-            for (Rol r : roles) {
-                Garaje g = garajeDAO.obtenerPorId(r.getIdGaraje());
-                if (g != null) garajes.add(g);
+                garajes = garajeDAO.listarPorUsuario(u.getIdUsuario());
             }
 
             cbGarajes.setItems(FXCollections.observableArrayList(garajes));
@@ -184,7 +178,7 @@ public class VehiculosController {
             mostrarBoton(btnAnadirVehiculo, esAdminGarajeActual);
 
             pintarMiembros(actual.getIdUsuario());
-            List<Vehiculo> vehiculos = vehiculoDAO.listarTodos().stream()
+            List<Vehiculo> vehiculos = vehiculoDAO.listarPorUsuario(actual.getIdUsuario()).stream()
                     .filter(v -> v.getFkGaraje() == garajeActual.getIdGaraje())
                     .collect(Collectors.toList());
 
@@ -765,6 +759,7 @@ public class VehiculosController {
         lblVeh.setStyle("-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #1f1635;");
         Label lblProp = new Label("Propietario / Solicitante: " + nomProp);
         lblProp.setStyle("-fx-text-fill: #5b1ee6; -fx-font-weight: bold; -fx-font-size: 12px;");
+        lblProp.setWrapText(true);
         Label lblTipo = new Label("Mantenimiento: " + m.getTipo());
         lblTipo.setStyle("-fx-text-fill: #241b35; -fx-font-size: 13px;");
         lblTipo.setWrapText(true);
@@ -772,16 +767,19 @@ public class VehiculosController {
         lblFecha.setStyle("-fx-text-fill: #6b6480; -fx-font-size: 12px;");
 
         VBox card = new VBox(10, lblVeh, lblProp, lblTipo, lblFecha);
+        card.setMinWidth(0);
         card.setPrefWidth(360);
+        card.setMaxWidth(410);
         card.getStyleClass().add("veh-tarjeta");
 
-        HBox acc = new HBox(8);
+        FlowPane acc = new FlowPane(8, 8);
         acc.setAlignment(Pos.CENTER_LEFT);
 
         if (tabMecanicoPeticiones) {
             boolean espUsuario = esIgual(m.getEstado(), "PENDIENTE_USUARIO");
             Label lblEst = new Label(espUsuario ? "Esperando respuesta del usuario al cambio de fecha" : "Nueva petición pendiente de aceptar");
             lblEst.setStyle("-fx-text-fill: #b45309; -fx-font-size: 12px; -fx-font-weight: bold;");
+            lblEst.setWrapText(true);
 
             if (!espUsuario) {
                 Button btnAc = new Button("Aceptar");

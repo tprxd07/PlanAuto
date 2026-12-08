@@ -13,6 +13,12 @@ public class VehiculoDAO {
     private static final String SQL_INSERT = "INSERT INTO Vehiculos (Matricula, Marca, Modelo, Tipo, Anio, Estado, FK_Garaje) VALUES (?, ?, ?, ?, ?, ?, ?)";
     private static final String SQL_GET_ALL = "SELECT * FROM Vehiculos";
     private static final String SQL_GET_BY_ID = "SELECT * FROM Vehiculos WHERE Matricula = ?";
+    private static final String SQL_GET_BY_USUARIO =
+            "SELECT DISTINCT v.Matricula, v.Marca, v.Modelo, v.Tipo, v.Anio, v.Estado, v.FK_Garaje " +
+                    "FROM Vehiculos v " +
+                    "INNER JOIN Garaje g ON v.FK_Garaje = g.ID_garaje " +
+                    "INNER JOIN Rol r ON g.ID_garaje = r.ID_garaje " +
+                    "WHERE r.ID_usuario = ?";
     private static final String SQL_UPDATE = "UPDATE Vehiculos SET Marca = ?, Modelo = ?, Tipo = ?, Anio = ?, Estado = ?, FK_Garaje = ? WHERE Matricula = ?";
     private static final String SQL_DELETE = "DELETE FROM Vehiculos WHERE Matricula = ?";
 
@@ -52,6 +58,31 @@ public class VehiculoDAO {
                 vehiculo.setFkGaraje(rs.getInt("FK_Garaje"));
                 vehiculo.setEstado(rs.getString("Estado"));
                 lista.add(vehiculo);
+            }
+        }
+        return lista;
+    }
+
+    public List<Vehiculo> listarPorUsuario(int idUsuario) throws SQLException {
+        List<Vehiculo> lista = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_USUARIO)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Vehiculo vehiculo = new Vehiculo();
+                    vehiculo.setMatricula(rs.getString("Matricula"));
+                    vehiculo.setMarca(rs.getString("Marca"));
+                    vehiculo.setModelo(rs.getString("Modelo"));
+                    vehiculo.setTipo(rs.getString("Tipo"));
+                    vehiculo.setAnio(rs.getInt("Anio"));
+                    vehiculo.setEstado(rs.getString("Estado"));
+                    vehiculo.setFkGaraje(rs.getInt("FK_Garaje"));
+                    lista.add(vehiculo);
+                }
             }
         }
         return lista;

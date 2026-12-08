@@ -5,24 +5,19 @@ import com.planauto.dao.UsuarioDAO;
 import com.planauto.model.Mecanico;
 import com.planauto.model.Usuario;
 import com.planauto.utils.SesionActual;
+import com.planauto.view.SceneManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.StackPane;
-import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.sql.SQLException;
 
 public class LoginController {
 
-    @FXML private StackPane rootAuth;
     @FXML private RadioButton rbUsuario;
     @FXML private RadioButton rbMecanico;
     @FXML private TextField txtCorreo;
@@ -67,7 +62,7 @@ public class LoginController {
                 Usuario u = usuarioDAO.verificarCredenciales(correo, pass);
                 if (u != null) {
                     SesionActual.iniciarSesionUsuario(u);
-                    cambiarVista("/fxml/mainLayout.fxml", true);
+                    SceneManager.mostrarMainLayout();
                 } else {
                     lblMensaje.setText("Correo o contraseña de usuario incorrectos.");
                 }
@@ -75,7 +70,7 @@ public class LoginController {
                 Mecanico m = mecanicoDAO.verificarCredenciales(correo, pass);
                 if (m != null) {
                     SesionActual.iniciarSesionMecanico(m);
-                    cambiarVista("/fxml/mainLayout.fxml", true);
+                    SceneManager.mostrarMainLayout();
                 } else {
                     lblMensaje.setText("Correo o contraseña de mecánico incorrectos.");
                 }
@@ -88,40 +83,11 @@ public class LoginController {
 
     @FXML
     private void irACrearCuenta(ActionEvent event) {
-        cambiarVista("/fxml/registro.fxml", false);
+        SceneManager.mostrarRegistro();
     }
 
     @FXML
     private void irARecuperar(ActionEvent event) {
-        cambiarVista("/fxml/recuperarContrasenia.fxml", false);
-    }
-
-    private void cambiarVista(String rutaFxml, boolean esAppPrincipal) {
-        try {
-            Parent nuevaVista = FXMLLoader.load(getClass().getResource(rutaFxml));
-            Stage stage = (Stage) rootAuth.getScene().getWindow();
-
-            if (esAppPrincipal) {
-                stage.getScene().setRoot(nuevaVista);
-                stage.setResizable(true);
-                stage.setMinWidth(900);
-                stage.setMinHeight(620);
-                stage.setWidth(1150);
-                stage.setHeight(740);
-                stage.centerOnScreen();
-            } else {
-                Parent padre = rootAuth.getParent();
-                if (padre instanceof StackPane contenedorStack) {
-                    int idx = contenedorStack.getChildren().indexOf(rootAuth);
-                    contenedorStack.getChildren().set(idx, nuevaVista);
-                } else {
-                    stage.getScene().setRoot(nuevaVista);
-                }
-                stage.setResizable(false);
-            }
-        } catch (IOException e) {
-            lblMensaje.setText("No se pudo cargar la vista: " + rutaFxml);
-            e.printStackTrace();
-        }
+        SceneManager.mostrarRecuperarContrasenia();
     }
 }

@@ -1,8 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml">
-    <Label text="Inicio"/>
+<VBox minWidth="0.0" spacing="18.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.planauto.controller.InicioController">
+    <padding>
+        <Insets bottom="20.0" left="8.0" right="8.0" top="10.0" />
+    </padding>
+    <children>
+        <VBox spacing="4.0">
+            <children>
+                <Label fx:id="lblSaludo" styleClass="login-titulo-negro" style="-fx-font-size: 32px;" text="Hola, usuario" wrapText="true" />
+                <Label fx:id="lblSubtitulo" styleClass="login-subtitulo" text="Tu auto en las mejores manos. Mantén tu vehículo en perfecto estado." wrapText="true" />
+            </children>
+        </VBox>
+        <VBox spacing="12.0">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label styleClass="login-titulo-negro" style="-fx-font-size: 22px;" text="Actividad reciente" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#irAAgenda" styleClass="inicio-ver-mas" text="Ver más" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblVacio" styleClass="login-subtitulo" text="Aún no hay actividad registrada." visible="false" managed="false" wrapText="true" />
+                <FlowPane fx:id="flowActividad" hgap="14.0" vgap="14.0" />
+            </children>
+        </VBox>
+    </children>
 </VBox>

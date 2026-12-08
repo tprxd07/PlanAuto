@@ -13,6 +13,11 @@ public class GarajeDAO {
     private static final String SQL_INSERT = "INSERT INTO Garaje (Nombre) VALUES (?)";
     private static final String SQL_GET_ALL = "SELECT * FROM Garaje";
     private static final String SQL_GET_BY_ID = "SELECT * FROM Garaje WHERE ID_garaje = ?";
+    private static final String SQL_GET_BY_USUARIO =
+            "SELECT g.ID_garaje, g.Nombre " +
+                    "FROM Garaje g " +
+                    "INNER JOIN Rol r ON g.ID_garaje = r.ID_garaje " +
+                    "WHERE r.ID_usuario = ?";
     private static final String SQL_UPDATE = "UPDATE Garaje SET Nombre = ? WHERE ID_garaje = ?";
     private static final String SQL_DELETE = "DELETE FROM Garaje WHERE ID_garaje = ?";
 
@@ -40,6 +45,26 @@ public class GarajeDAO {
                 garaje.setIdGaraje(rs.getInt("ID_garaje"));
                 garaje.setNombre(rs.getString("Nombre"));
                 lista.add(garaje);
+            }
+        }
+        return lista;
+    }
+
+    public List<Garaje> listarPorUsuario(int idUsuario) throws SQLException {
+        List<Garaje> lista = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+        if (conn == null) {
+            return lista;
+        }
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_BY_USUARIO)) {
+            ps.setInt(1, idUsuario);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Garaje garaje = new Garaje();
+                    garaje.setIdGaraje(rs.getInt("ID_garaje"));
+                    garaje.setNombre(rs.getString("Nombre"));
+                    lista.add(garaje);
+                }
             }
         }
         return lista;

@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml">
-    <Label text="Calendario"/>
+<VBox minWidth="0.0" spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.planauto.controller.AgendaController">
+    <padding>
+        <Insets bottom="20.0" left="8.0" right="8.0" top="10.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblSubtitulo" styleClass="login-subtitulo" text="Apunta todas tus citas. Mantente al día con tus vehículos." wrapText="true" />
+        <FlowPane alignment="CENTER_LEFT" hgap="12.0" vgap="10.0">
+            <children>
+                <HBox alignment="CENTER" spacing="4.0" styleClass="agenda-tabs-barra">
+                    <children>
+                        <Button fx:id="btnTabProximas" mnemonicParsing="false" onAction="#mostrarProximas" styleClass="veh-tab-btn-activo" text="Próximas" />
+                        <Button fx:id="btnTabHistorial" mnemonicParsing="false" onAction="#mostrarHistorial" styleClass="veh-tab-btn" text="Historial" />
+                    </children>
+                </HBox>
+                <Button fx:id="btnNuevaCita" mnemonicParsing="false" onAction="#handleNuevaCita" styleClass="login-btn-principal" text="Añadir nueva cita" />
+            </children>
+        </FlowPane>
+        <Label fx:id="lblVacio" styleClass="login-subtitulo" text="No tienes citas próximas programadas." wrapText="true">
+            <padding>
+                <Insets left="6.0" top="10.0" />
+            </padding>
+        </Label>
+        <FlowPane fx:id="flowCitas" hgap="14.0" vgap="14.0" />
+    </children>
 </VBox>

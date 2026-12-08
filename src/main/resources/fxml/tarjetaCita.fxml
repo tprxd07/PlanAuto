@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" minWidth="0.0" prefWidth="285.0" spacing="12.0" styleClass="veh-tarjeta" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
+    <children>
+        <VBox minWidth="0.0" spacing="6.0" HBox.hgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <StackPane maxHeight="44.0" maxWidth="44.0" minHeight="44.0" minWidth="44.0" prefHeight="44.0" prefWidth="44.0" styleClass="agenda-icono-circulo">
+                            <children>
+                                <Label styleClass="login-titulo-morado" text="📅" />
+                            </children>
+                        </StackPane>
+                        <Label fx:id="lblEstado" text="Pendiente">
+                            <styleClass>
+                                <String fx:value="agenda-badge" />
+                                <String fx:value="agenda-badge-pendiente" />
+                            </styleClass>
+                        </Label>
+                    </children>
+                </HBox>
+                <Label fx:id="lblServicio" styleClass="login-titulo-negro" text="Revisión ITV" wrapText="true" />
+                <Label fx:id="lblFecha" styleClass="login-subtitulo" text="27 oct 2026 · 10:00" />
+                <HBox>
+                    <children>
+                        <Label styleClass="login-subtitulo" text="Matrícula: " />
+                        <Label fx:id="lblMatricula" styleClass="login-label" text="0000 XXX" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <Label styleClass="login-titulo-morado" text="&gt;" />
+    </children>
+</HBox>

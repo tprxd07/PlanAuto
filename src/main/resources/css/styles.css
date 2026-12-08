@@ -1,3 +1,6 @@
+/* =========================================================
+   VARIABLES Y TEMA GENERAL
+   ========================================================= */
 .root {
     -moradoPrincipal: #7c3aed;
     -moradoOscuro: #5b21b6;
@@ -17,6 +20,34 @@
     -hover: #6d28d9;
 }
 
+.vista-marcador {
+    -fx-font-size: 20px;
+    -fx-text-fill: #6b6485;
+}
+
+.scroll-pane > .scroll-bar:vertical,
+.scroll-pane > .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-max-width: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .scroll-bar > .increment-button,
+.scroll-pane > .scroll-bar > .decrement-button,
+.scroll-pane > .scroll-bar > .thumb,
+.scroll-pane > .scroll-bar > .track {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+}
+
+/* =========================================================
+   BARRA SUPERIOR, PERFIL Y NAVEGACIÓN
+   ========================================================= */
 .topbar-titulo {
     -fx-font-size: 24px;
     -fx-font-weight: bold;
@@ -66,10 +97,9 @@
     -fx-background-color: #2563EB;
 }
 
-.vista-marcador {
-    -fx-font-size: 20px;
-    -fx-text-fill: #6b6485;
-}
+/* =========================================================
+   LOGIN Y REGISTRO
+   ========================================================= */
 .login-contenedor {
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
 }
@@ -194,22 +224,28 @@
     -fx-stroke-line-join: round;
 }
 
-.login-error {
-    -fx-text-fill: #dc2626;
-    -fx-font-size: 12.5px;
-    -fx-font-weight: bold;
-}
 .login-combo {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
     -fx-font-size: 14px;
     -fx-padding: 0;
 }
+
+.login-error {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
 .login-exito {
     -fx-text-fill: #16a34a;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
+
+/* =========================================================
+   PERFIL
+   ========================================================= */
 .perfil-tarjeta {
     -fx-background-color: rgba(255, 255, 255, 0.88);
     -fx-background-radius: 28;
@@ -264,11 +300,95 @@
     -fx-padding: 12 20 12 20;
     -fx-cursor: hand;
 }
-/* ===== MÓDULO VEHÍCULOS Y TALLER ===== */
+
+/* =========================================================
+   INICIO
+   ========================================================= */
+.inicio-banner-btn {
+    -fx-background-color: linear-gradient(to right, #7f4df2, #6f9cf6);
+    -fx-background-radius: 24;
+    -fx-padding: 18 24;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(111, 108, 246, 0.25), 14, 0, 0, 4);
+}
+
+.inicio-banner-btn:hover {
+    -fx-opacity: 0.94;
+}
+
+.inicio-banner-titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.inicio-banner-subtitulo {
+    -fx-text-fill: #f3efff;
+    -fx-font-size: 13px;
+}
+
+.inicio-ver-mas {
+    -fx-background-color: transparent;
+    -fx-text-fill: #5b1ee6;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 4 8 4 8;
+    -fx-cursor: hand;
+}
+
+.inicio-ver-mas:hover {
+    -fx-underline: true;
+}
+
+/* =========================================================
+   AGENDA
+   ========================================================= */
+.agenda-tabs-barra {
+    -fx-background-color: #ebe6f8;
+    -fx-background-radius: 24;
+    -fx-padding: 4;
+}
+
+.agenda-icono-circulo {
+    -fx-background-color: #e6dcfc;
+    -fx-background-radius: 22;
+}
+
+.agenda-badge {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14;
+    -fx-background-radius: 14;
+}
+
+.agenda-badge-confirmado {
+    -fx-background-color: #a7e39b;
+    -fx-text-fill: #24521c;
+}
+
+.agenda-badge-pendiente {
+    -fx-background-color: #f3d5a5;
+    -fx-text-fill: #6e4914;
+}
+
+.agenda-badge-finalizado {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+}
+
+.agenda-badge-cancelado {
+    -fx-background-color: #fecaca;
+    -fx-text-fill: #991b1b;
+}
+
+/* =========================================================
+   VEHÍCULOS Y TALLER
+   ========================================================= */
 .veh-scroll {
     -fx-background-color: transparent;
     -fx-background: transparent;
 }
+
 .veh-scroll > .viewport {
     -fx-background-color: transparent;
 }
@@ -291,6 +411,7 @@
     -fx-padding: 9 18 9 18;
     -fx-cursor: hand;
 }
+
 .veh-tab-btn-activo {
     -fx-background-color: #5b1ee6;
     -fx-text-fill: white;
@@ -336,6 +457,7 @@
     -fx-padding: 6 10 6 10;
     -fx-cursor: hand;
 }
+
 .veh-btn-mini:hover {
     -fx-background-color: rgba(255, 255, 255, 0.55);
 }
@@ -349,6 +471,7 @@
     -fx-padding: 7 14 7 14;
     -fx-cursor: hand;
 }
+
 .veh-btn-pildora-sec:hover {
     -fx-background-color: #dfd8f7;
 }
@@ -362,6 +485,7 @@
     -fx-padding: 7 14 7 14;
     -fx-cursor: hand;
 }
+
 .veh-btn-peligro-mini:hover {
     -fx-background-color: #fecaca;
 }
@@ -373,6 +497,10 @@
     -fx-background-radius: 16;
     -fx-padding: 12 16 12 16;
 }
+
+/* =========================================================
+   ONDAS DECORATIVAS DE FONDO
+   ========================================================= */
 .onda-sup-a-0 { -fx-fill: -lilaClaro; }
 .onda-sup-a-1 { -fx-fill: -lilaClaro; }
 .onda-sup-a-2 { -fx-fill: -moradoMedio; }
