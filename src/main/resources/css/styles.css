@@ -1,0 +1,88 @@
+.root {
+    -moradoPrincipal: #7c3aed;
+    -moradoOscuro: #5b21b6;
+    -moradoMedio: #8b5cf6;
+    -lilaClaro: #c4b5fd;
+    -lilaSuave: #ddd6fe;
+
+    -fondoClaro: #ffffff;
+    -fondoLila: #f5f2ff;
+    -superficie: #f3f0ff;
+
+    -textoOscuro: #1e1b2e;
+    -textoSecundario: #6b6485;
+    -textoBlanco: #ffffff;
+
+    -borde: #e2dafc;
+    -hover: #6d28d9;
+}
+
+.topbar-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -textoOscuro;
+}
+
+.perfil-circulo {
+    -fx-background-color: #c7befa;
+    -fx-background-radius: 999;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.perfil-circulo:hover {
+    -fx-background-color: -lilaClaro;
+}
+
+.navbar-horizontal {
+    -fx-background-color: -moradoPrincipal;
+    -fx-background-radius: 34;
+    -fx-padding: 6px 14px;
+    -fx-spacing: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(91, 33, 182, 0.25), 16, 0.15, 0, 6);
+}
+
+.navbar-vertical {
+    -fx-background-color: -moradoPrincipal;
+    -fx-background-radius: 34;
+    -fx-padding: 12px 8px;
+    -fx-spacing: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(91, 33, 182, 0.25), 16, 0.15, 0, 6);
+}
+
+.nav-icono-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.nav-icono-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.nav-icono-btn.nav-activo,
+.nav-icono-btn.nav-activo:hover {
+    -fx-background-color: #2563EB;
+}
+
+.vista-marcador {
+    -fx-font-size: 20px;
+    -fx-text-fill: #6b6485;
+}
+
+.onda-sup-a-0 { -fx-fill: -lilaClaro; }
+.onda-sup-a-1 { -fx-fill: -lilaClaro; }
+.onda-sup-a-2 { -fx-fill: -moradoMedio; }
+
+.onda-sup-b-0 { -fx-fill: -lilaSuave; }
+.onda-sup-b-1 { -fx-fill: -lilaClaro; }
+.onda-sup-b-2 { -fx-fill: -lilaClaro; }
+
+.onda-inf-a-0 { -fx-fill: -moradoPrincipal; }
+.onda-inf-a-1 { -fx-fill: -moradoPrincipal; }
+.onda-inf-a-2 { -fx-fill: -moradoOscuro; }
+
+.onda-inf-b-0 { -fx-fill: -moradoMedio; }
+.onda-inf-b-1 { -fx-fill: -moradoPrincipal; }
+.onda-inf-b-2 { -fx-fill: -moradoPrincipal; }

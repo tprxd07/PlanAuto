@@ -1,8 +1,10 @@
 package com.planauto.view;
 
+import com.planauto.utils.FondoOndasMoradas;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -34,11 +36,13 @@ public class SceneManager {
     }
 
     private static void setScene(String fxmlPath, double width, double height) {
-        Parent root = cargarVista(fxmlPath);
+        Parent vista = cargarVista(fxmlPath);
+        StackPane raizConFondo = new StackPane(new FondoOndasMoradas(), vista);
+
         if (stage.getScene() == null) {
-            stage.setScene(new Scene(root, width, height));
+            stage.setScene(new Scene(raizConFondo, width, height));
         } else {
-            stage.getScene().setRoot(root);
+            stage.getScene().setRoot(raizConFondo);
         }
         stage.show();
     }
