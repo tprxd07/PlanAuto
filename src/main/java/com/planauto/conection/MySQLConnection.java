@@ -7,8 +7,8 @@ import java.sql.SQLException;
 public class MySQLConnection {
     private static Connection conn = null;
     private static final String URL = "jdbc:mysql://localhost:3306/plan_auto";
-    private static final String USER = "root";
-    private static final String PASSWORD = "1234";
+    private static final String USER = "TU_USUARIO";
+    private static final String PASSWORD = "TU_CONTRASENA";
     private MySQLConnection() {
     }
     public static Connection getConnection() {
